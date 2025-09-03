@@ -27,22 +27,21 @@ app.get("/api/hello", function (req, res) {
 //Comienzo date
 app.use("/api/:date(\*)|/api", (req, res) =>{
 	let fecha = req.params.date;
+	//console.log((isFinite(fecha)&&!fecha.length<=15))
 	console.log("entrada: ",req.params.date);
-	if(fecha === undefined || (!(fecha.includes("-")||fecha.includes(" ")) && !(fecha.length<=15&&fecha))){
-		fecha = new Date();
-		console.log("nada: ",fecha);
-	} else if(fecha.includes("-") || fecha.includes(" ")){
+	if (fecha === undefined ){ fecha = new Date();
+	}else if((fecha.includes("-") || fecha.includes("")) && !isFinite(fecha)){
 		fecha = new Date(Date.parse(fecha));
 		console.log("parse: ",fecha);
-	} else if (fecha.length<=15 && fecha) {
+	} else if (isFinite(fecha) && fecha) {
 		fecha = new Date(Number(fecha));
 		console.log("unix: ",fecha);
- 	}/*else	{
-		fecha = new Date();
-		console.log("nada",fecha);
-	}*/
+ 	}else {
+ 		fecha = new Date();
+ 		console.log("nada1; ",fecha)
+ 		}
  	let utc = fecha.toUTCString();
-	if (utc == "Invalid Date" || !fecha){ return res.json({"error":utc})};
+	if ((utc == "Invalid Date") ) { return res.json({"error":"Invalid Date"})};
 	let unix = fecha.getTime();
 	return res.json({"unix":unix, "utc":utc});
  	});
